@@ -1,5 +1,7 @@
 # China Snapshot MCP examples
 
+[![mcptry status](https://mcptry.com/badge/com.china-snapshot/china-snapshot)](https://mcptry.com/servers/com.china-snapshot/china-snapshot)
+
 Search bilingual Chinese policy publication records, inspect official statistics and export platform-ranking observations. Every record retains its source URL. Coverage is what China Snapshot collected, not a complete record of every publication.
 
 Remote endpoint: `https://china-snapshot.com/api/mcp` (Streamable HTTP).
