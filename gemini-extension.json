@@ -1,0 +1,11 @@
+{
+  "name": "china-snapshot",
+  "version": "1.0.1",
+  "description": "Dated, sourced Chinese government publications, indicator prints and platform attention, with first-party source links.",
+  "mcpServers": {
+    "china-snapshot": {
+      "httpUrl": "https://china-snapshot.com/api/mcp",
+      "headers": { "Authorization": "Bearer $CHINA_SNAPSHOT_KEY" }
+    }
+  }
+}
