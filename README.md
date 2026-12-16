@@ -14,11 +14,11 @@ Python 3.10 or later, standard library only:
 python3 monitor.py
 ```
 
-This sends `initialize` and `tools/list`. It returns tool names and schemas, not archive records. The included `.mcp.json` config provides the same keyless discovery for clients that support Open Plugins. Calling tools still requires a key configured in the client.
+This sends `initialize` and `tools/list`. It returns tool names and schemas, not archive records. The included `.mcp.json` config provides the same keyless discovery for clients that support Open Plugins. Calling tools requires a funded key configured in the client.
 
-## Find records with a free key
+## Find records with a paid key
 
-Get a free key through the human-facing form at [API access](https://china-snapshot.com/api#get-a-key). The service emails the key to you. Store it as `CHINA_SNAPSHOT_KEY` in your environment through your shell or secret manager. Do not put it in this repository or pass it as a command-line argument.
+There is no free usage. Every data call needs a key with prepaid credits (1 credit = USD 0.0025, packs from USD 5) bought at [china-snapshot.com/buy](https://china-snapshot.com/buy); calls without one answer 402 with a checkout link. Store it as `CHINA_SNAPSHOT_KEY` in your environment through your shell or secret manager. Do not put it in this repository or pass it as a command-line argument.
 
 ```bash
 python3 monitor.py --records --watch export-controls
@@ -28,9 +28,9 @@ The example calls `find_records` for one page of at most five documents. Read th
 
 A non-null `next_cursor` means more records remain. Repeat the same command with `--cursor '<next_cursor>'` and the same watch. This example never schedules polling or saves a cursor automatically.
 
-## Monitor changes with a paid key
+## Monitor changes
 
-Starter, Pro and Scale add the change feed and saved alerts. All three paid plans include the full retained archive, with different request and alert allowances. Current prices and whether checkout is open are shown at [API plans](https://china-snapshot.com/api#upgrade). A free key does not unlock changes.
+The change feed (`get_changes`) is billed per page from the same credit balance. Current prices are at [pricing](https://china-snapshot.com/pricing).
 
 ```bash
 python3 monitor.py --changes-since '2026-11-16T00:00:00+00:00' --watch export-controls

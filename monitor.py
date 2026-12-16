@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only MCP example. Discovery is keyless; record and change reads need a key."""
+"""Read-only MCP example. Discovery is keyless; record and change reads need a funded key (paid credits)."""
 import argparse
 from datetime import datetime
 import json
@@ -45,7 +45,7 @@ def rpc(method, params=None, key=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
-    action.add_argument("--records", action="store_true", help="Read one page of documents with a free or paid key.")
+    action.add_argument("--records", action="store_true", help="Read one page of documents with a funded key.")
     action.add_argument("--changes-since", metavar="ISO_TIME", help="Read one page of changes with a paid key; timezone required.")
     parser.add_argument("--watch", default="export-controls", help="Reviewed watchlist slug; default export-controls.")
     parser.add_argument("--cursor", help="Continue a previous page with unchanged watch and action.")
