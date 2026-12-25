@@ -18,7 +18,7 @@ This sends `initialize` and `tools/list`. It returns tool names and schemas, not
 
 ## Find records with a paid key
 
-There is no free usage. Every data call needs a key with prepaid credits (1 credit = USD 0.0025, packs from USD 5) bought at [china-snapshot.com/buy](https://china-snapshot.com/buy); calls without one answer 402 with a checkout link. Store it as `CHINA_SNAPSHOT_KEY` in your environment through your shell or secret manager. Do not put it in this repository or pass it as a command-line argument.
+There is no free usage. Every data call needs a key with prepaid credits (1 credit = USD 0.0025, pay as you go from USD 1, no subscription) bought at [china-snapshot.com/buy](https://china-snapshot.com/buy); calls without one answer 402 with a checkout link. Store it as `CHINA_SNAPSHOT_KEY` in your environment through your shell or secret manager. Do not put it in this repository or pass it as a command-line argument.
 
 ```bash
 python3 monitor.py --records --watch export-controls

@@ -26,7 +26,7 @@ def rpc(method, params=None, key=None):
     except HTTPError as error:
         error.close()
         hints = {401: "Set a valid CHINA_SNAPSHOT_KEY.",
-                 402: "This operation requires a paid plan.",
+                 402: "This operation needs a key with prepaid credits (pay as you go from USD 1 at https://china-snapshot.com/buy).",
                  429: "Rate or monthly allowance reached; retry according to the service limits."}
         raise RuntimeError(f"HTTP {error.code}. {hints.get(error.code, 'Check service status and request arguments.')}") from None
     except (TimeoutError, OSError):
@@ -38,7 +38,7 @@ def rpc(method, params=None, key=None):
         raise RuntimeError(f"MCP request failed (code {result['error'].get('code', 'unknown')}).")
     payload = result["result"]
     if payload.get("isError"):
-        raise RuntimeError("MCP tool reported a failure; check arguments and plan access.")
+        raise RuntimeError("MCP tool reported a failure; check arguments and that the key has credits.")
     return payload.get("structuredContent", payload)
 
 
